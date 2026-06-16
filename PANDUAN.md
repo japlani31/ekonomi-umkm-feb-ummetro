@@ -49,8 +49,11 @@ ekonomi-umkm-streamlit/
 - **Dashboard dosen.** Di halaman RPS & Tentang, masukkan PIN untuk melihat rata-rata
   nilai per kegiatan, sebaran nilai, dan 10 soal tersulit. Data diambil langsung
   dari Google Sheet (atau cadangan lokal). `DOSEN_PIN` harus sama dengan `PIN` di skrip.
-- **Bank soal acak.** Tugas memakai kumpulan 60+ soal; tiap mahasiswa menerima 20
-  soal acak yang stabil per NPM. Atur jumlah di `JUMLAH_TUGAS` (`bank_soal.py`).
+- **Tugas per pertemuan.** Setiap pertemuan punya bank soal Tugas sendiri (field
+  `tugas` di `content.py`, 12 soal per pertemuan). Tiap mahasiswa menerima 10 soal
+  acak yang stabil per NPM. Atur jumlah di `JUMLAH_TUGAS_PER_PERTEMUAN` (`content.py`).
+- **Kunci jawaban disembunyikan.** Setelah Tugas/UAS selesai, mahasiswa hanya melihat
+  nilai; kunci dan rincian jawaban tidak ditampilkan maupun dimuat di PDF.
 - **Aksesibilitas.** Panel di sidebar untuk memperbesar teks, kontras tinggi, dan
   mode hemat data (menyembunyikan grafik berat untuk sinyal lemah).
 
@@ -114,15 +117,17 @@ Panel Dosen pada halaman RPS & Tentang.
 
 ## 5. Mengubah / menambah soal
 
-- **Materi & kuis tiap pertemuan:** edit `content.py`.
-- **Soal Tugas:** edit daftar `TUGAS` di `bank_soal.py` (saat ini 20 soal).
+- **Materi, kuis, dan Tugas tiap pertemuan:** semua di `content.py`. Setiap pertemuan
+  punya field `baca` (materi), `kuis` (latihan), dan `tugas` (soal dinilai, per pertemuan).
 - **Soal UAS:** isi daftar `UAS` di `bank_soal.py`. Selama kosong, menu UAS
-  menampilkan pesan "belum dibuka". Format tiap soal:
+  menampilkan pesan "belum dibuka".
+- **Format tiap soal** (Tugas maupun UAS):
   ```python
   {"q": "Pertanyaan ...", "o": ["opsi A", "opsi B", "opsi C", "opsi D"], "a": 0}
   ```
   `"a"` adalah indeks jawaban benar (mulai dari 0).
-- **Durasi:** ubah `DURASI_TUGAS_MENIT` dan `DURASI_UAS_MENIT` di `bank_soal.py`.
+- **Durasi & jumlah soal Tugas:** ubah `DURASI_TUGAS_MENIT` dan
+  `JUMLAH_TUGAS_PER_PERTEMUAN` di `content.py`. Durasi UAS di `bank_soal.py`.
 
 ---
 

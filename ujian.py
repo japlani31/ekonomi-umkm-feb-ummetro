@@ -209,14 +209,10 @@ def _layar_hasil(k, judul, identitas, hasil):
     else:
         st.warning("⚠️ " + hasil["pesan"])
 
-    pdf = utils.pdf_nilai(identitas, judul, skor, hasil["benar"], hasil["total"], hasil["rincian"])
+    # PDF bukti nilai TIDAK memuat kunci/rincian jawaban (atas kebijakan dosen).
+    pdf = utils.pdf_nilai(identitas, judul, skor, hasil["benar"], hasil["total"], rincian=None)
     utils.tombol_unduh_pdf(pdf, utils.nama_file(identitas, judul.replace(" ", "_")),
                            "📥 Unduh Bukti Nilai (PDF)")
 
-    with st.expander("Lihat rincian jawaban"):
-        for i, r in enumerate(hasil["rincian"], 1):
-            tanda = "✅" if r["benar"] else "❌"
-            st.markdown(f"{tanda} **{i}. {r['q']}**")
-            st.caption(f"Jawabanmu: {r['jawab']}  ·  Kunci: {r['kunci']}")
-
-    st.info("Ujian hanya dapat dikerjakan satu kali. Pekerjaanmu sudah tercatat.")
+    st.info("Kunci jawaban tidak ditampilkan. Ujian hanya dapat dikerjakan satu kali, "
+            "dan pekerjaanmu sudah tercatat untuk dosen.")
